@@ -1,6 +1,6 @@
-import illustration from "@/assets/illustration.svg"
+import illustration from "@/assets/robot.svg"
 import FormComponent from "@/components/forms/FormComponent"
-// import Footer from "@/components/common/Footer";
+import Footer from "@/components/common/Footer";
 
 function HomePage() {
     return (
@@ -9,7 +9,7 @@ function HomePage() {
                 <div className="flex w-full animate-up-down justify-center sm:w-1/2 sm:pl-4">
                     <img
                         src={illustration}
-                        alt="Code Sync Illustration"
+                        alt="Image"
                         className="mx-auto w-[250px] sm:w-[400px]"
                     />
                 </div>
@@ -17,7 +17,7 @@ function HomePage() {
                     <FormComponent />
                 </div>
             </div>
-            {/* <Footer /> */}
+            <Footer />
         </div>
     )
 }

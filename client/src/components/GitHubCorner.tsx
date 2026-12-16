@@ -7,7 +7,7 @@ function GitHubCorner() {
 
     return (
         <a
-            href="https://github.com/sahilatahar/Code-Sync"
+            href="https://github.com/VishalKuSaini/Code-Sync-Platform.git"
             className="github-corner"
             aria-label="View source on GitHub"
             target="_blank"

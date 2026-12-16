@@ -36,7 +36,9 @@ const ViewButton = ({ viewName, icon }: ViewButtonProps) => {
                     "data-tooltip-content": viewName,
                 })}
             >
-                <div className="flex items-center justify-center">{icon}</div>
+                <div className="flex shrink-0 items-center justify-center whitespace-nowrap">
+                    {icon}
+                </div>
                 {/* Show dot for new message in chat View Button */}
                 {viewName === VIEWS.CHATS && isNewMessage && (
                     <div className="absolute right-0 top-0 h-3 w-3 rounded-full bg-primary"></div>

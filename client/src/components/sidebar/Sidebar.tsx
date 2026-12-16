@@ -42,6 +42,7 @@ function Sidebar() {
         }
     }
 
+
     return (
         <aside className="flex w-full md:h-full md:max-h-full md:min-h-full md:w-auto">
             <div
@@ -60,14 +61,8 @@ function Sidebar() {
                     viewName={VIEWS.CHATS}
                     icon={viewIcons[VIEWS.CHATS]}
                 />
-                <SidebarButton
-                    viewName={VIEWS.COPILOT}
-                    icon={viewIcons[VIEWS.COPILOT]}
-                />
-                <SidebarButton
-                    viewName={VIEWS.RUN}
-                    icon={viewIcons[VIEWS.RUN]}
-                />
+            
+                
                 <SidebarButton
                     viewName={VIEWS.CLIENTS}
                     icon={viewIcons[VIEWS.CLIENTS]}
@@ -75,6 +70,10 @@ function Sidebar() {
                 <SidebarButton
                     viewName={VIEWS.SETTINGS}
                     icon={viewIcons[VIEWS.SETTINGS]}
+                />
+                <SidebarButton
+                    viewName={VIEWS.VIDEO}
+                    icon={viewIcons[VIEWS.VIDEO]}
                 />
 
                 {/* Button to change activity state coding or drawing */}

@@ -2,9 +2,8 @@ enum VIEWS {
     FILES = "FILES",
     CHATS = "CHATS",
     CLIENTS = "CLIENTS",
-    RUN = "RUN",
-    COPILOT = "COPILOT",
     SETTINGS = "SETTINGS",
+    VIDEO = "VIDEO",
 }
 
 interface ViewContext {
