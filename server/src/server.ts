@@ -58,6 +58,10 @@ const io = new Server(server, {
 })
 
 let userSocketMap: User[] = []
+const videoCallParticipants = new Map<
+	string,
+	{ socketId: SocketId; username: string; roomId: string }
+>()
 
 // Function to get all users in a room
 function getUsersInRoom(roomId: string): User[] {
@@ -115,6 +119,16 @@ io.on("connection", (socket) => {
 	})
 
 	socket.on("disconnecting", () => {
+		const videoParticipant = videoCallParticipants.get(socket.id)
+		if (videoParticipant) {
+			socket.broadcast
+				.to(videoParticipant.roomId)
+				.emit(SocketEvent.VIDEO_CALL_USER_LEFT, {
+					socketId: socket.id,
+				})
+			videoCallParticipants.delete(socket.id)
+		}
+
 		const user = getUserBySocketId(socket.id)
 		if (!user) return
 		const roomId = user.roomId
@@ -314,6 +328,76 @@ io.on("connection", (socket) => {
 			snapshot,
 		})
 	})
+
+	socket.on(SocketEvent.VIDEO_CALL_JOIN, () => {
+		const user = getUserBySocketId(socket.id)
+		if (!user) return
+
+		videoCallParticipants.set(socket.id, {
+			socketId: socket.id,
+			username: user.username,
+			roomId: user.roomId,
+		})
+
+		const participants = Array.from(videoCallParticipants.values()).filter(
+			(participant) =>
+				participant.roomId === user.roomId &&
+				participant.socketId !== socket.id
+		)
+		io.to(socket.id).emit(SocketEvent.VIDEO_CALL_PARTICIPANTS, {
+			participants,
+		})
+		socket.broadcast.to(user.roomId).emit(SocketEvent.VIDEO_CALL_USER_JOINED, {
+			socketId: socket.id,
+			username: user.username,
+		})
+	})
+
+	socket.on(SocketEvent.VIDEO_CALL_LEAVE, () => {
+		const participant = videoCallParticipants.get(socket.id)
+		if (!participant) return
+
+		videoCallParticipants.delete(socket.id)
+		socket.broadcast.to(participant.roomId).emit(SocketEvent.VIDEO_CALL_USER_LEFT, {
+			socketId: socket.id,
+		})
+	})
+
+	socket.on(
+		SocketEvent.VIDEO_CALL_OFFER,
+		({ targetSocketId, offer }) => {
+			const roomId = getRoomId(socket.id)
+			if (!roomId || getRoomId(targetSocketId) !== roomId) return
+			io.to(targetSocketId).emit(SocketEvent.VIDEO_CALL_OFFER, {
+				fromSocketId: socket.id,
+				offer,
+			})
+		}
+	)
+
+	socket.on(
+		SocketEvent.VIDEO_CALL_ANSWER,
+		({ targetSocketId, answer }) => {
+			const roomId = getRoomId(socket.id)
+			if (!roomId || getRoomId(targetSocketId) !== roomId) return
+			io.to(targetSocketId).emit(SocketEvent.VIDEO_CALL_ANSWER, {
+				fromSocketId: socket.id,
+				answer,
+			})
+		}
+	)
+
+	socket.on(
+		SocketEvent.VIDEO_CALL_ICE_CANDIDATE,
+		({ targetSocketId, candidate }) => {
+			const roomId = getRoomId(socket.id)
+			if (!roomId || getRoomId(targetSocketId) !== roomId) return
+			io.to(targetSocketId).emit(SocketEvent.VIDEO_CALL_ICE_CANDIDATE, {
+				fromSocketId: socket.id,
+				candidate,
+			})
+		}
+	)
 })
 
 const PORT = process.env.PORT || 3000

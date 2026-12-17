@@ -27,6 +27,14 @@ enum SocketEvent {
 	REQUEST_DRAWING = "request-drawing",
 	SYNC_DRAWING = "sync-drawing",
 	DRAWING_UPDATE = "drawing-update",
+	VIDEO_CALL_JOIN = "video-call-join",
+	VIDEO_CALL_LEAVE = "video-call-leave",
+	VIDEO_CALL_PARTICIPANTS = "video-call-participants",
+	VIDEO_CALL_USER_JOINED = "video-call-user-joined",
+	VIDEO_CALL_USER_LEFT = "video-call-user-left",
+	VIDEO_CALL_OFFER = "video-call-offer",
+	VIDEO_CALL_ANSWER = "video-call-answer",
+	VIDEO_CALL_ICE_CANDIDATE = "video-call-ice-candidate",
 }
 
 interface SocketContext {
